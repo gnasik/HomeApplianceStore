@@ -1,6 +1,8 @@
 ﻿using HomeApplianceStore.Constants;
+using HomeApplianceStore.Models;
+using HomeApplianceStore.Storage;
 
-namespace HomeApplianceStore.Storage;
+namespace HomeApplianceStore.Repositories;
 
 // Базовый класс для файлов прямого доступа
 

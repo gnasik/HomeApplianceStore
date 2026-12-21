@@ -1,9 +1,10 @@
-﻿using System.Globalization;
-using HomeApplianceStore.Constants;
+﻿using HomeApplianceStore.Constants;
 using HomeApplianceStore.Models;
 using HomeApplianceStore.Services;
 using HomeApplianceStore.Storage;
 using HomeApplianceStore.UI;
+using System.Globalization;
+using static System.Formats.Asn1.AsnWriter;
 
 namespace HomeApplianceStore.Menus;
 
@@ -24,6 +25,7 @@ public class ProcessMenu : ConsoleMenu
         AddItem(4, "Сортировка: дата", () =>
             SortAndShow(SaleSorter.ByDate(), "Сортировка: дата", "sort_date"));
         AddItem(5, "Отчёты", () => new ReportMenu(store).Run());
+        AddItem(6, "Свои алгоритмы", () => new OwnAlgorithmsMenu(store).Run());
     }
 
     // Поиск 
@@ -56,14 +58,7 @@ public class ProcessMenu : ConsoleMenu
 
         string product = ConsoleInput.ReadText("Наименование товара (часть названия): ");
 
-        var criteria = new SearchCriteria
-        {
-            DateFrom = from,
-            DateTo = to,
-            BuyerPart = buyer,
-            CategoryCode = categoryCode,
-            ProductPart = product
-        };
+        SearchCriteria criteria = new SearchCriteria(from, to, buyer, categoryCode, product);
 
         List<Sale> found = SaleSearch.Find(_store, criteria);
         ShowResult(found, "Результаты поиска", "search");

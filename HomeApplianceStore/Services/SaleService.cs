@@ -62,17 +62,13 @@ public class SaleService
         _store.Sales.Add(sale);
     }
 
-   
+
     public void Update(Sale target, Sale draft)
     {
-        target.SaleDate = draft.SaleDate;
-        target.CategoryCode = draft.CategoryCode;
-        target.ProductCode = draft.ProductCode;
-        target.Price = draft.Price;
-        target.InstallationPrice = draft.InstallationPrice;
-        target.WarrantyPrice = draft.WarrantyPrice;
-        target.DiscountPercent = draft.DiscountPercent;
-        target.BuyerName = draft.BuyerName;
+        int index = _store.Sales.IndexOf(target);
+        _store.Sales[index] = new Sale(target.Number, draft.SaleDate, draft.CategoryCode, draft.ProductCode,
+                                       draft.Price, draft.InstallationPrice, draft.WarrantyPrice,
+                                       draft.BuyerName, draft.DiscountPercent);
     }
 
     public void Delete(Sale sale)

@@ -5,8 +5,8 @@ using HomeApplianceStore.Constants;
 using HomeApplianceStore.Models;
 using HomeApplianceStore.Storage;
 
-namespace HomeApplianceStore.Services
-{
+namespace HomeApplianceStore.Services;
+
     /// <summary>
     /// Готовит строки отчётов
     /// </summary>
@@ -259,4 +259,3 @@ namespace HomeApplianceStore.Services
             return text.Length <= width ? text : text.Substring(0, width - 1) + "…";
         }
     }
-}

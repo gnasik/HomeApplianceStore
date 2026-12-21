@@ -7,7 +7,7 @@ namespace HomeApplianceStore.Storage;
 public static class FixedText
 {
     
-    public static int ByteSize(int length) => length * AppSettings.CharSize;
+    public static int ByteSize(int length) => length * sizeof(char);
 
    
     public static void Write(BinaryWriter writer, string text, int length)

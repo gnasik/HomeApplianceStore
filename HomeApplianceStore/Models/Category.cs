@@ -3,6 +3,13 @@
 // Категория товара 
 public class Category
 {
-    public int Code { get; set; }
-    public string Name { get; set; } = string.Empty;
+    public int Code { get; private set; }
+    public string Name { get; private set; } 
+
+
+    public Category(int code, string name)
+    {
+        Code = code;
+        Name = name;
+    }
 }

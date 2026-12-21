@@ -33,13 +33,12 @@ public class SalesMenu : ConsoleMenu
         ConsoleInput.ReadText("\nНажмите Enter, чтобы продолжить...");
     }
 
-    //Добавление 
-
+    //Добавление
     private void AddSale()
     {
-        var sale = new Sale { Number = _saleService.NextNumber() };
+        Sale? sale = ReadSale(_saleService.NextNumber());
 
-        if (!ReadSaleFields(sale) || !ConsoleInput.Confirm("Сохранить продажу?"))
+        if (sale == null || !ConsoleInput.Confirm("Сохранить продажу?"))
         {
             Console.WriteLine("Продажа не сохранена.");
             return;
@@ -60,9 +59,9 @@ public class SalesMenu : ConsoleMenu
         }
 
         Console.WriteLine("Введите все поля заново:");
-        var draft = new Sale { Number = sale.Number };
+        Sale? draft = ReadSale(sale.Number);
 
-        if (!ReadSaleFields(draft) || !ConsoleInput.Confirm("Сохранить изменения?"))
+        if (draft == null || !ConsoleInput.Confirm("Сохранить изменения?"))
         {
             Console.WriteLine("Изменения не сохранены.");
             return;
@@ -94,80 +93,72 @@ public class SalesMenu : ConsoleMenu
 
     //Ввод полей
 
-    
-    private bool ReadSaleFields(Sale draft)
+    private Sale? ReadSale(int number)
     {
-        if (!ReadProduct(draft))
+        Product? product = ReadProduct();
+        if (product == null)
         {
-            return false;
+            return null;
         }
 
         if (!ConsoleInput.TryReadDate("Дата продажи (дд.мм.гггг): ", out DateTime date) || !_saleService.IsDateValid(date))
         {
             Console.WriteLine("Дата введена неверно или она позже сегодняшней.");
-            return false;
+            return null;
         }
-        draft.SaleDate = date;
 
         if (!ConsoleInput.TryReadDecimal("Цена товара: ", out decimal price) || !_saleService.IsPriceValid(price))
         {
             Console.WriteLine("Цена должна быть числом больше нуля.");
-            return false;
+            return null;
         }
-        draft.Price = price;
 
         if (!ReadOptionalMoney("Цена за установку (0 — установки нет): ", out decimal installation))
         {
-            return false;
+            return null;
         }
-        draft.InstallationPrice = installation;
 
         if (!ReadOptionalMoney("Цена за гарантию (0 — гарантии нет): ", out decimal warranty))
         {
-            return false;
+            return null;
         }
-        draft.WarrantyPrice = warranty;
 
         string buyer = ConsoleInput.ReadText("ФИО покупателя: ");
         if (!_saleService.IsBuyerNameValid(buyer))
         {
             Console.WriteLine($"ФИО не может быть пустым и длиннее {AppSettings.BuyerNameLength} символов.");
-            return false;
+            return null;
         }
-        draft.BuyerName = buyer;
 
         if (!ConsoleInput.TryReadDecimal("Скидка, % (от 0 до 100): ", out decimal discount) || !_saleService.IsDiscountValid(discount))
         {
             Console.WriteLine("Скидка должна быть от 0 до 100.");
-            return false;
+            return null;
         }
-        draft.DiscountPercent = discount;
 
-        Console.WriteLine($"Итого к оплате: {PriceCalculator.CalculateTotal(draft):F2}");
-        return true;
+        Sale sale = new Sale(number, date, product.CategoryCode, product.Code,
+                             price, installation, warranty, buyer, discount);
+        Console.WriteLine($"Итого к оплате: {PriceCalculator.CalculateTotal(sale):F2}");
+        return sale;
     }
 
     // Показывает список товаров и берёт товар по коду, категория подставляется из товара
-    private bool ReadProduct(Sale draft)
+    private Product? ReadProduct()
     {
         ConsoleTable.PrintProducts(_store.Products, _store);
-
         if (!ConsoleInput.TryReadInt("Код товара: ", out int code))
         {
             Console.WriteLine("Нужно ввести число.");
-            return false;
+            return null;
         }
 
         Product? product = _productService.FindByCode(code);
         if (product == null)
         {
             Console.WriteLine("Товара с таким кодом нет.");
-            return false;
         }
 
-        draft.ProductCode = product.Code;
-        draft.CategoryCode = product.CategoryCode;
-        return true;
+        return product;
     }
 
     // Сумма, которая может быть 0 

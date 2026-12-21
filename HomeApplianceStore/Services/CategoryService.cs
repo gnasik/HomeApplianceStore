@@ -38,16 +38,17 @@ public class CategoryService
         return _store.Products.Any(p => p.CategoryCode == categoryCode);
     }
 
-    
+
     public void Add(string name)
     {
         int code = _store.Categories.Select(c => c.Code).DefaultIfEmpty(0).Max() + 1;
-        _store.Categories.Add(new Category { Code = code, Name = name });
+        _store.Categories.Add(new Category(code, name));
     }
 
     public void Rename(Category category, string name)
     {
-        category.Name = name;
+        int index = _store.Categories.IndexOf(category);
+        _store.Categories[index] = new Category(category.Code, name);
     }
 
     public void Delete(Category category)

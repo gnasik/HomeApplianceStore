@@ -1,12 +1,14 @@
 ﻿using HomeApplianceStore.Constants;
 using HomeApplianceStore.Models;
+using HomeApplianceStore.Storage;
 
-namespace HomeApplianceStore.Storage;
+namespace HomeApplianceStore.Repositories;
 
 // Файл товаров: код, код категории, название
 public class ProductRepository : DirectAccessRepository<Product>
 {
-    public ProductRepository() : base(AppSettings.ProductsFile) { }
+    public const string ProductsFile = "products.dat";
+    public ProductRepository() : base(ProductsFile) { }
 
     protected override int RecordSize =>
         AppSettings.IntSize * 2 + FixedText.ByteSize(AppSettings.ProductNameLength);
@@ -20,11 +22,9 @@ public class ProductRepository : DirectAccessRepository<Product>
 
     protected override Product ReadRecord(BinaryReader reader)
     {
-        return new Product
-        {
-            Code = reader.ReadInt32(),
-            CategoryCode = reader.ReadInt32(),
-            Name = FixedText.Read(reader, AppSettings.ProductNameLength)
-        };
+        int code = reader.ReadInt32();
+        int categoryCode = reader.ReadInt32();
+        string name = FixedText.Read(reader, AppSettings.ProductNameLength);
+        return new Product(code, name, categoryCode);
     }
 }

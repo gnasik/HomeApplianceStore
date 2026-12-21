@@ -33,18 +33,24 @@ public class ProductService
     public void Add(string name, int categoryCode)
     {
         int code = _store.Products.Select(p => p.Code).DefaultIfEmpty(0).Max() + 1;
-        _store.Products.Add(new Product { Code = code, Name = name, CategoryCode = categoryCode });
+        _store.Products.Add(new Product(code, name, categoryCode));
     }
 
     // Меняет название и категорию
     public void Update(Product product, string name, int categoryCode)
     {
-        product.Name = name;
-        product.CategoryCode = categoryCode;
+        int index = _store.Products.IndexOf(product);
+        _store.Products[index] = new Product(product.Code, name, categoryCode);
 
-        foreach (Sale sale in _store.Sales.Where(s => s.ProductCode == product.Code))
+        for (int i = 0; i < _store.Sales.Count; i++)
         {
-            sale.CategoryCode = categoryCode;
+            Sale sale = _store.Sales[i];
+            if (sale.ProductCode == product.Code)
+            {
+                _store.Sales[i] = new Sale(sale.Number, sale.SaleDate, categoryCode, sale.ProductCode,
+                                           sale.Price, sale.InstallationPrice, sale.WarrantyPrice,
+                                           sale.BuyerName, sale.DiscountPercent);
+            }
         }
     }
 

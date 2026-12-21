@@ -3,6 +3,13 @@
 // Учётная запись для входа в программу
 public class Account
 {
-    public string Login { get; set; } = string.Empty;
-    public string Password { get; set; } = string.Empty;
+    public string Login { get; private set; }
+    public string Password { get; private set; }
+
+
+    public Account(string login, string password)
+    {
+        Login = login;
+        Password = password;
+    }
 }

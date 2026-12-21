@@ -1,10 +1,11 @@
 ﻿using HomeApplianceStore.Models;
 using HomeApplianceStore.Storage;
+using HomeApplianceStore.Interfaces;
 
 namespace HomeApplianceStore.Services;
 
 // Проверка логина и пароля по списку учётных записей
-public class AuthService
+public class AuthService : ILogin
 {
     private readonly DataStore _store;
 

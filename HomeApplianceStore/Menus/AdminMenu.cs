@@ -5,8 +5,8 @@ using HomeApplianceStore.Services;
 using HomeApplianceStore.Storage;
 using HomeApplianceStore.UI;
 
-namespace HomeApplianceStore.Menus
-{
+namespace HomeApplianceStore.Menus;
+
     /// <summary>
     /// режим администратора просмотр, добавление, изменение и удаление учётных записей
     /// </summary>
@@ -208,4 +208,3 @@ namespace HomeApplianceStore.Menus
             Console.ReadLine();
         }
     }
-}

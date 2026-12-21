@@ -5,9 +5,8 @@ using HomeApplianceStore.Models;
 using HomeApplianceStore.Services;
 using HomeApplianceStore.Storage;
 
-namespace HomeApplianceStore
-{
-   
+namespace HomeApplianceStore;
+
     internal class Program
     {
         static void Main(string[] args)
@@ -24,23 +23,24 @@ namespace HomeApplianceStore
                 Console.WriteLine("Созданы тестовые данные.");
             }
 
-            Account? account = new LoginMenu(new AuthService(store)).Run();
-            if (account == null)
-            {
-                Console.WriteLine("Вход не выполнен. Программа завершена.");
-                return;
-            }
-
-            if (new AccountService(store).IsAdministrator(account))
-            {
-                new AdminMenu(store).Run();
-            }
-            else
-            {
-                new MainMenu(store).Run();
-            }
-
-            Console.WriteLine("До свидания!");
+        Account? account = new LoginMenu(new AuthService(store)).Run();
+        if (account == null)
+        {
+            Console.WriteLine("Вход не выполнен. Программа завершена.");
+            return;
         }
+
+        Console.WriteLine($"Добро пожаловать, {account.Login}!");
+
+        if (new AccountService(store).IsAdministrator(account))
+        {
+            new AdminMenu(store).Run();
+        }
+        else
+        {
+            new MainMenu(store).Run();
+        }
+
+        Console.WriteLine("До свидания!");
     }
-}
+    }

@@ -4,14 +4,16 @@ using HomeApplianceStore.Constants;
 using HomeApplianceStore.Models;
 using HomeApplianceStore.Storage;
 
-namespace HomeApplianceStore.Services
-{
+namespace HomeApplianceStore.Services;
+
     /// <summary>
     /// Учётные записи
     /// </summary>
     public class AccountService
     {
-        private readonly DataStore store;
+    public const string AdminLogin = "admin";
+
+    private readonly DataStore store;
 
         public AccountService(DataStore store)
         {
@@ -58,18 +60,18 @@ namespace HomeApplianceStore.Services
         /// </summary>
         public bool IsAdministrator(Account account)
         {
-            return string.Equals(account.Login, AppSettings.AdminLogin, StringComparison.CurrentCultureIgnoreCase);
+            return string.Equals(account.Login, AdminLogin, StringComparison.CurrentCultureIgnoreCase);
         }
 
         public void Add(string login, string password)
         {
-            store.Accounts.Add(new Account { Login = login, Password = password });
+            store.Accounts.Add(new Account(login, password));
         }
 
         public void Update(Account target, string login, string password)
         {
-            target.Login = login;
-            target.Password = password;
+            int index = store.Accounts.IndexOf(target);
+            store.Accounts[index] = new Account(login, password);
         }
 
         public void Delete(Account target)
@@ -77,4 +79,3 @@ namespace HomeApplianceStore.Services
             store.Accounts.Remove(target);
         }
     }
-}

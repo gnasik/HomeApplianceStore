@@ -1,12 +1,14 @@
 ﻿using HomeApplianceStore.Constants;
 using HomeApplianceStore.Models;
+using HomeApplianceStore.Storage;
 
-namespace HomeApplianceStore.Storage;
+namespace HomeApplianceStore.Repositories;
 
 // Файл учётных записей: логин и пароль
 public class AccountRepository : DirectAccessRepository<Account>
 {
-    public AccountRepository() : base(AppSettings.AccountsFile) { }
+    private const string AccountsFile = "accounts.dat";
+    public AccountRepository() : base(AccountsFile) { }
 
     protected override int RecordSize =>
         FixedText.ByteSize(AppSettings.LoginLength) + FixedText.ByteSize(AppSettings.PasswordLength);
@@ -19,10 +21,8 @@ public class AccountRepository : DirectAccessRepository<Account>
 
     protected override Account ReadRecord(BinaryReader reader)
     {
-        return new Account
-        {
-            Login = FixedText.Read(reader, AppSettings.LoginLength),
-            Password = FixedText.Read(reader, AppSettings.PasswordLength)
-        };
+        return new Account(
+            FixedText.Read(reader, AppSettings.LoginLength),
+            FixedText.Read(reader, AppSettings.PasswordLength));
     }
 }

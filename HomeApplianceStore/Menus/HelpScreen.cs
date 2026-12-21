@@ -1,8 +1,8 @@
 ﻿using System;
 using HomeApplianceStore.Constants;
 
-namespace HomeApplianceStore.Menus
-{
+namespace HomeApplianceStore.Menus;
+
     /// <summary>
     /// справка о программе назначение, режимы работы и правила
     /// </summary>
@@ -53,4 +53,3 @@ namespace HomeApplianceStore.Menus
             Console.ReadLine();
         }
     }
-}

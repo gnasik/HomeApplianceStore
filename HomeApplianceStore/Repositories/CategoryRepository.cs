@@ -1,12 +1,14 @@
 ﻿using HomeApplianceStore.Constants;
 using HomeApplianceStore.Models;
+using HomeApplianceStore.Storage;
 
-namespace HomeApplianceStore.Storage;
+namespace HomeApplianceStore.Repositories;
 
 // Файл категорий: код + название
 public class CategoryRepository : DirectAccessRepository<Category>
 {
-    public CategoryRepository() : base(AppSettings.CategoriesFile) { }
+    public const string CategoriesFile = "categories.dat";
+    public CategoryRepository() : base(CategoriesFile) { }
 
     protected override int RecordSize =>
         AppSettings.IntSize + FixedText.ByteSize(AppSettings.CategoryNameLength);
@@ -19,10 +21,8 @@ public class CategoryRepository : DirectAccessRepository<Category>
 
     protected override Category ReadRecord(BinaryReader reader)
     {
-        return new Category
-        {
-            Code = reader.ReadInt32(),
-            Name = FixedText.Read(reader, AppSettings.CategoryNameLength)
-        };
+        int code = reader.ReadInt32();
+        string name = FixedText.Read(reader, AppSettings.CategoryNameLength);
+        return new Category(code, name);
     }
 }

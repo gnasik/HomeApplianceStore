@@ -4,8 +4,8 @@ using HomeApplianceStore.Services;
 using HomeApplianceStore.Storage;
 using HomeApplianceStore.UI;
 
-namespace HomeApplianceStore.Menus
-{
+namespace HomeApplianceStore.Menus;
+
     /// <summary>
     /// меню отчётов, каждый отчёт выводится на экран и может быть сохранён в файл
     /// </summary>
@@ -66,4 +66,3 @@ namespace HomeApplianceStore.Menus
             Console.ReadLine();
         }
     }
-}

@@ -1,4 +1,5 @@
 ﻿using HomeApplianceStore.Models;
+using HomeApplianceStore.Repositories;
 
 namespace HomeApplianceStore.Storage;
 
